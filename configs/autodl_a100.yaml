@@ -1,0 +1,66 @@
+run:
+  run_name: autodl_a100_cache_grpo
+  output_dir: results/runs
+  seed: 42
+
+model:
+  name: Qwen/Qwen2.5-3B-Instruct
+  load_in_4bit: true
+  torch_dtype: bfloat16
+  trust_remote_code: true
+  device_map: auto
+
+dataset:
+  name: openai/gsm8k
+  subset: main
+  train_split: train
+  eval_split: test
+  train_samples: 1000
+  eval_samples: 300
+  prompt_style: gsm8k_reasoning
+
+reward:
+  lambda_token: 0.15
+  mu_kv_page: 0.10
+  page_size: 16
+  max_completion_tokens: 256
+  correctness_reward: 1.0
+  incorrect_reward: 0.0
+
+kv:
+  dtype_bytes: 2
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  max_steps: 250
+  learning_rate: 0.00001
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  num_generations: 4
+  max_prompt_length: 512
+  max_completion_length: 256
+  logging_steps: 10
+  save_steps: 250
+  bf16: true
+  fp16: false
+  gradient_checkpointing: true
+  report_to: []
+
+generation:
+  max_new_tokens: 256
+  temperature: 0.7
+  top_p: 0.95
+  do_sample: true
+

@@ -1,0 +1,47 @@
+run:
+  run_name: page_rlvr_llm_mock
+  output_dir: results/runs
+  seed: 13
+
+page:
+  num_pages: 24
+  num_support_pages: 2
+  forced_system_pages: 1
+  forced_recent_pages: 2
+  budget_ratios: [0.25, 0.5, 0.75]
+  train_budget_ratio: 0.5
+
+data:
+  distractor_overlap_prob: 0.35
+  train:
+    samples: 40
+    seed: 13
+  eval:
+    samples: 12
+    seed: 1313
+
+rl:
+  algorithm: group_relative_policy_update
+  group_size: 6
+  max_steps: 80
+  learning_rate: 0.08
+  temperature: 0.30
+  l2: 0.001
+  logging_steps: 20
+
+reward:
+  answer_reward: 1.0
+  page_penalty: 0.10
+  token_penalty: 0.03
+  invalid_penalty: 0.0
+  max_decode_tokens: 64
+
+eval:
+  labels: [full, sliding, random, lexical, page_rlvr, oracle]
+
+llm:
+  mock: true
+  labels: [full, sliding, random, lexical, page_rlvr]
+  max_new_tokens: 64
+  max_prompt_tokens: 4096
+

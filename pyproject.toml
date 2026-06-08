@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cache-aware-grpo"
+version = "0.1.0"
+description = "Colab-first Cache-aware GRPO prototype for reasoning-token and KV-cache cost rewards."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Cache-aware GRPO Prototype" }]
+dependencies = [
+  "PyYAML>=6.0",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+colab = [
+  "accelerate>=0.33.0",
+  "bitsandbytes>=0.43.0",
+  "datasets>=2.20.0",
+  "peft>=0.12.0",
+  "torch>=2.2.0",
+  "transformers>=4.43.0",
+  "trl>=0.19.0",
+]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+cache-grpo-train = "cache_grpo.train:main"
+cache-grpo-eval = "cache_grpo.evaluate:main"
+cache-grpo-aggregate = "cache_grpo.aggregate:main"
+cache-grpo-plot = "cache_grpo.plot:main"
+page-rlvr-train = "cache_grpo.page_train:main"
+page-rlvr-eval = "cache_grpo.page_eval:main"
+page-rlvr-aggregate = "cache_grpo.page_aggregate:main"
+page-rlvr-plot = "cache_grpo.page_plot:main"
+page-rlvr-llm-eval = "cache_grpo.page_llm_eval:main"
+page-rlvr-gpu-pipeline = "cache_grpo.page_gpu_pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

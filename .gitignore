@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.DS_Store
+
+# Generated experiment artifacts
+results/
+wandb/
+runs/
+checkpoints/
+
+# Notebook runtime noise
+.ipynb_checkpoints/
+
